@@ -27,6 +27,7 @@
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QVariant>
+#include <QTimeZone>
 
 using namespace Buteo;
 
@@ -95,7 +96,7 @@ bool DeletedItemsIdStorage::getSnapshot(QList<QString> &aItems, QList<QDateTime>
     while (query.next()) {
         aItems.append(query.value(0).toString());
         QDateTime t = query.value(1).toDateTime();
-        t.setTimeSpec(Qt::UTC);
+        t.setTimeZone(QTimeZone::utc());
         aCreationTimes.append(t.toLocalTime());
     }
 
