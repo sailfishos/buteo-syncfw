@@ -79,20 +79,21 @@ enum ConnectivityType {
     CONNECTIVITY_INTERNET
 };
 
+// values matching QNetworkConfiguration enums
 enum InternetConnectionType {
-    INTERNET_CONNECTION_UNKNOWN = QNetworkConfiguration::BearerUnknown,
-    INTERNET_CONNECTION_ETHERNET = QNetworkConfiguration::BearerEthernet,
-    INTERNET_CONNECTION_WLAN = QNetworkConfiguration::BearerWLAN,
-    INTERNET_CONNECTION_2G = QNetworkConfiguration::Bearer2G,
-    INTERNET_CONNECTION_3G = QNetworkConfiguration::Bearer3G,
-    INTERNET_CONNECTION_4G = QNetworkConfiguration::Bearer4G,
-    INTERNET_CONNECTION_CDMA2000 = QNetworkConfiguration::BearerCDMA2000,
-    INTERNET_CONNECTION_WCDMA = QNetworkConfiguration::BearerWCDMA,
-    INTERNET_CONNECTION_HSPA = QNetworkConfiguration::BearerHSPA,
-    INTERNET_CONNECTION_BLUETOOTH = QNetworkConfiguration::BearerBluetooth,
-    INTERNET_CONNECTION_WIMAX = QNetworkConfiguration::BearerWiMAX,
-    INTERNET_CONNECTION_EVDO = QNetworkConfiguration::BearerEVDO,
-    INTERNET_CONNECTION_LTE = QNetworkConfiguration::BearerLTE
+    INTERNET_CONNECTION_UNKNOWN = 0,
+    INTERNET_CONNECTION_ETHERNET = 1,
+    INTERNET_CONNECTION_WLAN = 2,
+    INTERNET_CONNECTION_2G = 3,
+    INTERNET_CONNECTION_3G = 11,
+    INTERNET_CONNECTION_4G = 12,
+    INTERNET_CONNECTION_CDMA2000 = 4,
+    INTERNET_CONNECTION_WCDMA = 5,
+    INTERNET_CONNECTION_HSPA = 6,
+    INTERNET_CONNECTION_BLUETOOTH = 7,
+    INTERNET_CONNECTION_WIMAX = 8,
+    INTERNET_CONNECTION_EVDO = 9,
+    INTERNET_CONNECTION_LTE = 10
 };
 
 // These are values that can be used for the SyncSchedule::interval, to specify sync intervals
