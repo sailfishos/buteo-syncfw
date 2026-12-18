@@ -582,7 +582,7 @@ bool SyncSchedule::isSyncScheduled(const QDateTime &aActualDateTime, const QDate
 
 SyncSchedule::Days SyncSchedulePrivate::parseDays(const QString &aDays) const
 {
-    SyncSchedule::Days days = 0;
+    SyncSchedule::Days days;
     const SyncSchedule::Day fromStrDays[] =
         {SyncSchedule::Monday, SyncSchedule::Tuesday,
          SyncSchedule::Wednesday, SyncSchedule::Thursday,
@@ -590,8 +590,12 @@ SyncSchedule::Days SyncSchedulePrivate::parseDays(const QString &aDays) const
          SyncSchedule::Sunday};
     if (!aDays.isNull()) {
         QStringList dayList = aDays.split(DAY_SEPARATOR,
+#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
                                           QString::SkipEmptyParts);
-        foreach (QString dayStr, dayList) {
+#else
+                                          Qt::SkipEmptyParts);
+#endif
+        for (QString dayStr : dayList) {
             bool ok;
             int dayNum = dayStr.toInt(&ok);
             if (ok && dayNum > 0 && dayNum <= 7) {

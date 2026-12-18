@@ -1,4 +1,4 @@
-﻿/*
+/*
  * This file is part of buteo-syncfw package
  *
  * Copyright (C) 2010 Nokia Corporation and/or its subsidiary(-ies).
@@ -581,7 +581,7 @@ bool Synchronizer::startSyncNow(SyncSession *aSession)
             QStringList list;
             list.append("launching");
             QList<QVariant> argumentList;
-            argumentList << qVariantFromValue(list);
+            argumentList << QVariant::fromValue(list);
             iSyncUIInterface->asyncCallWithArgumentList(QLatin1String("launch"), argumentList);
         }
 
@@ -1277,10 +1277,10 @@ void Synchronizer::onNewSession(const QString &aDestination)
 
         if (aDestination.contains("USB")) {
             syncProfiles = iProfileManager.getSyncProfilesByData(
-                               QString::null, QString::null, KEY_DISPLAY_NAME, PC_SYNC);
+                               QString(), QString(), KEY_DISPLAY_NAME, PC_SYNC);
         } else {
             syncProfiles = iProfileManager.getSyncProfilesByData(
-                               QString::null, Profile::TYPE_SYNC, KEY_BT_ADDRESS, aDestination);
+                               QString(), Profile::TYPE_SYNC, KEY_BT_ADDRESS, aDestination);
         }
         if (syncProfiles.isEmpty()) {
             qCDebug(lcButeoMsyncd) << "No sync profiles found with a matching destination address";
@@ -1321,7 +1321,7 @@ void Synchronizer::onNewSession(const QString &aDestination)
             QStringList list;
             list.append("launching");
             QList<QVariant> argumentList;
-            argumentList << qVariantFromValue(list);
+            argumentList << QVariant::fromValue(list);
             iSyncUIInterface->asyncCallWithArgumentList(QLatin1String("launch"), argumentList);
         }
 
@@ -1874,7 +1874,7 @@ Profile *Synchronizer::getSyncProfileByRemoteAddress(const QString &aAddress)
 
     if ("USB" == aAddress) {
         profiles = iProfileManager.getSyncProfilesByData(
-                       QString::null, QString::null, KEY_DISPLAY_NAME, PC_SYNC);
+                       QString(), QString(), KEY_DISPLAY_NAME, PC_SYNC);
     } else {
         profiles = iProfileManager.getSyncProfilesByData("",
                                                          Buteo::Profile::TYPE_SYNC,

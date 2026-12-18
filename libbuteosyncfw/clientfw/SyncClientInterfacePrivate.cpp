@@ -253,7 +253,7 @@ QList<QString /*profilesAsXml*/> SyncClientInterfacePrivate::allVisibleSyncProfi
     if (iSyncDaemon) {
         QStringList profilesList = iSyncDaemon->allVisibleSyncProfiles();
         if (!profilesList.isEmpty()) {
-            foreach (QString profileAsXml, profilesList) {
+            for (QString profileAsXml : profilesList) {
                 profilesAsXml.append(profileAsXml);
             }
         }

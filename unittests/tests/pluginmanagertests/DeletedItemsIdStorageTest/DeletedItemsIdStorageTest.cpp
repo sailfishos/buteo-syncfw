@@ -25,33 +25,23 @@
 
 #include <QList>
 #include <QDateTime>
+#include <QtCore/QtGlobal>
 
 using namespace Buteo;
 
 const QString DBFILE("/tmp/deleteditemsidstoragetest.db");
 
-
-/*!
-    \fn DeletedItemsIdStorageTest::init()
- */
 void DeletedItemsIdStorageTest::init()
 {
     iDeletedItems = new DeletedItemsIdStorage;
 }
 
-
-/*!
-    \fn DeletedItemsIdStorageTest::cleanup()
- */
 void DeletedItemsIdStorageTest::cleanup()
 {
     delete iDeletedItems;
     iDeletedItems = nullptr;
 }
 
-/*!
-    \fn DeletedItemsIdStorageTest::testInit()
- */
 void DeletedItemsIdStorageTest::testInit()
 {
     bool initResult;
@@ -61,26 +51,29 @@ void DeletedItemsIdStorageTest::testInit()
     QVERIFY(initResult == true);
     uninitResult = iDeletedItems->uninit();
     QVERIFY(uninitResult == true);
-
-
 }
 
-
-/*!
-    \fn DeletedItemsIdStorageTest::testItemIdStoring()
- */
 void DeletedItemsIdStorageTest::testItemIdStoring()
 {
     iDeletedItems->init(DBFILE);
 
-    QDateTime creationTime = QDateTime::fromTime_t(100000);
-    QDateTime deletionTime = QDateTime::fromTime_t(20000000);
+#if QT_VERSION < QT_VERSION_CHECK(5, 8, 0)
+    QDateTime creationTime = QDateTime::fromMSecsSinceEpoch(100000 * 1000);
+    QDateTime deletionTime = QDateTime::fromMSecsSinceEpoch(20000000 * 1000);
+#else
+    QDateTime creationTime = QDateTime::fromSecsSinceEpoch(100000);
+    QDateTime deletionTime = QDateTime::fromSecsSinceEpoch(20000000);
+#endif
 
     QString itemId = "foo1";
 
     iDeletedItems->addDeletedItem(itemId, creationTime, deletionTime);
 
-    QDateTime fetchTime = QDateTime::fromTime_t(5000000);
+#if QT_VERSION < QT_VERSION_CHECK(5, 8, 0)
+    QDateTime fetchTime = QDateTime::fromMSecsSinceEpoch(5000000 * 1000);
+#else
+    QDateTime fetchTime = QDateTime::fromSecsSinceEpoch(5000000);
+#endif
     QList<QString> itemIdList;
     bool success = iDeletedItems->getDeletedItems(itemIdList, fetchTime);
 
@@ -89,16 +82,10 @@ void DeletedItemsIdStorageTest::testItemIdStoring()
     QVERIFY(itemIdList.first() == itemId);
 
     iDeletedItems->uninit();
-
 }
 
-
-/*!
-    \fn DeletedItemsIdStorageTest::testSnapshot()
- */
 void DeletedItemsIdStorageTest::testSnapshot()
 {
-
     iDeletedItems->init(DBFILE);
 
     QDateTime now = QDateTime::currentDateTime();
@@ -120,6 +107,5 @@ void DeletedItemsIdStorageTest::testSnapshot()
 
     iDeletedItems->uninit();
 }
-
 
 QTEST_GUILESS_MAIN(Buteo::DeletedItemsIdStorageTest)

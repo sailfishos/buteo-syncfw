@@ -457,9 +457,9 @@ QProcess *PluginManager::startOOPPlugin(const QString &aPluginName,
         iLoadedDlls.append(info);
         iDllLock.unlock();
 
-        qCDebug(lcButeoCore) << "Process " << process->program() << " started with pid " << process->pid();
+        qCDebug(lcButeoCore) << "Process " << process->program() << " started with pid " << process->processId();
         if (!pluginHasRegistered) {
-            qCDebug(lcButeoCore) << "Process " << process->program() << " with pid " << process->pid()
+            qCDebug(lcButeoCore) << "Process " << process->program() << " with pid " << process->processId()
                                  << "was unable to register DBus service: " << clientPluginDBusServiceName
                                  << "|" << serverPluginDBusServiceName;
         }

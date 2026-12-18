@@ -481,7 +481,7 @@ QList<SyncProfile *> ProfileManager::getSyncProfilesByData(const QList<SearchCri
         if (profile == nullptr)
             continue;
 
-        foreach (const SearchCriteria &criteria, aCriteria) {
+        for (const SearchCriteria &criteria : aCriteria) {
             if (!d_ptr->matchProfile(*profile, criteria)) {
                 matched = false;
                 break;
