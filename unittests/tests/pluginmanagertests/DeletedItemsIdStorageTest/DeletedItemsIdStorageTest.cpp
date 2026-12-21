@@ -47,6 +47,7 @@ void DeletedItemsIdStorageTest::testInit()
     bool initResult;
     bool uninitResult;
 
+    QFile::remove(DBFILE);
     initResult = iDeletedItems->init(DBFILE);
     QVERIFY(initResult == true);
     uninitResult = iDeletedItems->uninit();
