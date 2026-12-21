@@ -178,7 +178,6 @@ void DeletedItemsIdStorage::addDeletedItem(const QString &aItem, const QDateTime
         qCWarning(lcButeoCore) << "Could not add item as deleted:" << aItem;
         qCWarning(lcButeoCore) << "Reason:" << query.lastError();
     }
-
 }
 
 void DeletedItemsIdStorage::addDeletedItems(const QList<QString> &aItems, const QList<QDateTime> &aCreationTimes,
