@@ -59,8 +59,8 @@ void DeletedItemsIdStorageTest::testItemIdStoring()
     iDeletedItems->init(DBFILE);
 
 #if QT_VERSION < QT_VERSION_CHECK(5, 8, 0)
-    QDateTime creationTime = QDateTime::fromMSecsSinceEpoch(100000 * 1000);
-    QDateTime deletionTime = QDateTime::fromMSecsSinceEpoch(20000000 * 1000);
+    QDateTime creationTime = QDateTime::fromMSecsSinceEpoch(100000ULL * 1000);
+    QDateTime deletionTime = QDateTime::fromMSecsSinceEpoch(20000000ULL * 1000);
 #else
     QDateTime creationTime = QDateTime::fromSecsSinceEpoch(100000);
     QDateTime deletionTime = QDateTime::fromSecsSinceEpoch(20000000);
