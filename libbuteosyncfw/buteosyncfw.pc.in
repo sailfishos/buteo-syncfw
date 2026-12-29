@@ -1,0 +1,10 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@/buteosyncfw@QT_MAJOR_VERSION@
+
+Name: Buteosyncfw@QT_MAJOR_VERSION@
+Description: Buteosyncfw@QT_MAJOR_VERSION@ Library
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lbuteosyncfw@QT_MAJOR_VERSION@
+Cflags: -I${includedir}

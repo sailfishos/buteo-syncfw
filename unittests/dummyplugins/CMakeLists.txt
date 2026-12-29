@@ -1,0 +1,3 @@
+add_subdirectory(dummyclient)
+add_subdirectory(dummyserver)
+add_subdirectory(dummystorage)
